@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convite · Mêsversário do Martin 🎄</title>
+<meta name="description" content="Sábado, 19/12, a partir das 13h. Toque para abrir — mas cuidado: o Grinch quer roubar este convite! 🎄">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F2A1D">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafaelpancione.github.io/martin-3meses/">
+<meta property="og:title" content="🎁 Você recebeu um convite! Mêsversário do Martin · 3 meses">
+<meta property="og:description" content="Sábado, 19/12, a partir das 13h. Toque para abrir — mas cuidado: o Grinch quer roubar este convite! 🎄">
+<meta property="og:image" content="https://rafaelpancione.github.io/martin-3meses/assets/img/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Convite do Mêsversário do Martin, 3 meses, com um monstrinho verde de gorro de Natal">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&amp;family=Nunito:wght@600;800&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&amp;family=Nunito:wght@600;800&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/convite.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="bulb">
+      <circle class="glow" cy="13" r="12" fill="currentColor"/>
+      <rect x="-3.5" y="-1" width="7" height="6.5" rx="1.8" fill="#2B3A2F"/>
+      <path d="M0 4C5 4 6.5 10 6.5 13.5C6.5 18.5 3.4 22 0 22C-3.4 22-6.5 18.5-6.5 13.5C-6.5 10-5 4 0 4Z" fill="currentColor" stroke="rgba(0,0,0,.28)" stroke-width="1"/>
+      <ellipse cx="-2.2" cy="11" rx="1.6" ry="3.2" fill="#fff" opacity=".7"/>
+    </g>
+    <path id="star" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/>
+    <path id="heartPath" d="M50 86C20 64 4 46 4 28C4 14 15 4 28 4C38 4 46 10 50 18C54 10 62 4 72 4C85 4 96 14 96 28C96 46 80 64 50 86Z"/>
+    <path id="leaf" d="M100 6C110 13 112 26 100 38C88 26 90 13 100 6Z"/>
+    <pattern id="cane" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="14" fill="#FFFFFF"/><rect width="7" height="14" fill="#C8102E"/>
+    </pattern>
+    <radialGradient id="gold" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#FFF1B8"/><stop offset=".45" stop-color="#E9B949"/><stop offset="1" stop-color="#9C6B0E"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<main class="stage" id="stage" data-scene="0" data-heart="0">
+  <div class="sky" aria-hidden="true"><div class="sky-warm"></div><div class="stars"></div><div class="moon"></div></div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <svg class="lights" viewBox="0 0 480 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <path class="wire" d="M-4 6Q40 40 80 8Q120 40 160 8Q200 40 240 8Q280 40 320 8Q360 40 400 8Q440 40 484 6" fill="none" stroke="#06140D" stroke-width="2.2"/>
+    <use href="#bulb" class="bulb b0" color="#FF4D6D" transform="translate(16 17.6) rotate(-14)"/>
+    <use href="#bulb" class="bulb b1" color="#E9B949" transform="translate(40 23)"/>
+    <use href="#bulb" class="bulb b2" color="#8CC63F" transform="translate(64 17.6) rotate(14)"/>
+    <use href="#bulb" class="bulb b1" color="#7FD1FF" transform="translate(96 17.6) rotate(-14)"/>
+    <use href="#bulb" class="bulb b0" color="#C8102E" transform="translate(120 23)"/>
+    <use href="#bulb" class="bulb b2" color="#FFF6E3" transform="translate(144 17.6) rotate(14)"/>
+    <use href="#bulb" class="bulb b0" color="#E9B949" transform="translate(176 17.6) rotate(-14)"/>
+    <use href="#bulb" class="bulb b2" color="#FF4D6D" transform="translate(200 23)"/>
+    <use href="#bulb" class="bulb b1" color="#8CC63F" transform="translate(224 17.6) rotate(14)"/>
+    <use href="#bulb" class="bulb b2" color="#C8102E" transform="translate(256 17.6) rotate(-14)"/>
+    <use href="#bulb" class="bulb b1" color="#7FD1FF" transform="translate(280 23)"/>
+    <use href="#bulb" class="bulb b0" color="#E9B949" transform="translate(304 17.6) rotate(14)"/>
+    <use href="#bulb" class="bulb b1" color="#FF4D6D" transform="translate(336 17.6) rotate(-14)"/>
+    <use href="#bulb" class="bulb b0" color="#8CC63F" transform="translate(360 23)"/>
+    <use href="#bulb" class="bulb b2" color="#FFF6E3" transform="translate(384 17.6) rotate(14)"/>
+    <use href="#bulb" class="bulb b0" color="#C8102E" transform="translate(416 17.6) rotate(-14)"/>
+    <use href="#bulb" class="bulb b2" color="#E9B949" transform="translate(440 23)"/>
+    <use href="#bulb" class="bulb b1" color="#7FD1FF" transform="translate(464 17.6) rotate(14)"/>
+  </svg>
+
+  <div class="world" id="world">
+    <div class="land" aria-hidden="true">
+      <svg class="hills-back" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 118Q50 84 118 106T252 92T400 100V240H0Z" fill="#123826"/>
+        <path d="M258 96l7-18 7 18ZM284 98l6-15 6 15ZM330 100l8-20 8 20Z" fill="#0C2A1C"/>
+        <path d="M0 172Q92 122 196 150T400 142V240H0Z" fill="#D9E7EE"/>
+        <path d="M0 196Q110 160 214 182T400 176V240H0Z" fill="#C3D7E1"/>
+        <g class="tree">
+          <path d="M66 166C67 156 68 150 70 144L76 144C76 151 77 158 80 166Z" fill="#3A2416"/>
+          <path d="M38 148C52 138 62 128 66 118C58 120 52 120 46 118C60 108 68 96 70 84C64 86 58 86 54 84C66 74 74 60 76 46C80 58 90 72 102 80C96 82 90 82 86 80C92 92 100 102 112 110C104 112 98 112 92 110C98 124 108 136 120 144C96 152 62 154 38 148Z" fill="#0B2116"/>
+          <path d="M76 46C76 34 82 26 92 24C100 23 104 30 100 34C98 30 92 30 90 34" fill="none" stroke="#0B2116" stroke-width="6" stroke-linecap="round"/>
+          <use href="#star" x="0" y="0" transform="translate(90 26) scale(.55)" fill="#E9B949"/>
+          <g class="tree-lights">
+            <circle cx="60" cy="140" r="2.4" fill="#FF4D6D"/><circle cx="84" cy="128" r="2.4" fill="#E9B949"/><circle cx="102" cy="138" r="2.4" fill="#7FD1FF"/>
+            <circle cx="66" cy="104" r="2.2" fill="#E9B949"/><circle cx="88" cy="96" r="2.2" fill="#FF4D6D"/><circle cx="78" cy="70" r="2" fill="#7FD1FF"/>
+          </g>
+        </g>
+      </svg>
+      <div class="peek"><div class="peek-body"><img class="char-img" data-img="personagem" alt="" draggable="false"></div></div>
+      <svg class="hill-front" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 128Q110 98 214 112C228 70 246 38 280 30C318 24 360 24 384 30Q400 34 400 40V160H0Z" fill="#F4F9FB"/>
+        <path d="M0 146Q120 118 230 132C252 108 290 98 400 104V160H0Z" fill="#D6E5ED"/>
+        <path d="M286 36q10-5 22-3M340 30q10-3 20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <section class="cover" id="cover" aria-labelledby="coverTitle">
+      <p class="cover-kicker">Psiu… chegou pra você</p>
+      <h1 class="cover-title" id="coverTitle"><span>Você</span> <span>recebeu</span> <span>um</span> <span>convite!</span></h1>
+      <p class="cover-sub" id="coverSub">Mêsversário do Martin · 3 meses</p>
+    </section>
+
+    <div class="envelope" id="envelope">
+      <div class="env-glow"></div>
+      <div class="env-inner">
+        <svg viewBox="0 0 240 160" role="img" aria-label="Envelope do convite com lacre dourado">
+          <rect x="0" y="0" width="240" height="160" rx="12" fill="#8E0A21"/>
+          <g class="flap-open"><path d="M4 2H236L134 -78Q120 -88 106 -78Z" fill="#A50D26" stroke="url(#cane)" stroke-width="7" stroke-linejoin="round"/></g>
+          <g class="letter">
+            <rect x="16" y="12" width="208" height="136" rx="8" fill="#FFF6E3"/>
+            <use href="#heartPath" transform="translate(104 26) scale(.32)" fill="#FF4D6D"/>
+            <rect x="60" y="62" width="120" height="8" rx="4" fill="#E9B949"/>
+            <rect x="76" y="78" width="88" height="6" rx="3" fill="#C9D9C4"/>
+            <rect x="84" y="90" width="72" height="6" rx="3" fill="#C9D9C4"/>
+          </g>
+          <path d="M0 38L104 104Q120 114 136 104L240 38V148Q240 160 228 160H12Q0 160 0 148Z" fill="#C8102E"/>
+          <path d="M0 160L96 92M240 160L144 92" stroke="#9E0B23" stroke-width="3" fill="none"/>
+          <rect x="4" y="4" width="232" height="152" rx="10" fill="none" stroke="url(#cane)" stroke-width="8"/>
+          <g class="flap-closed">
+            <path d="M4 4H236L134 86Q120 96 106 86Z" fill="#B50F2A" stroke="url(#cane)" stroke-width="7" stroke-linejoin="round"/>
+          </g>
+          <g class="seal">
+            <circle cx="120" cy="88" r="21" fill="url(#gold)" stroke="#B88A1E" stroke-width="6" stroke-dasharray="3.5 3" stroke-linecap="round"/>
+            <circle cx="120" cy="88" r="15" fill="none" stroke="#B88A1E" stroke-width="1.5"/>
+            <text x="120" y="98" text-anchor="middle" class="seal-m">M</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="cover-cta" id="coverCta">
+      <button type="button" class="btn btn-open" id="openBtn">Toque para abrir 🎁</button>
+      <p class="sound-hint">🔊 Aumente o som</p>
+    </div>
+
+    <div class="ornament" id="ornament" aria-hidden="true">
+      <svg class="orn-cap" viewBox="0 0 60 44">
+        <path d="M30 16C20 16 20 2 30 2C40 2 40 16 30 16" fill="none" stroke="#B88A1E" stroke-width="4"/>
+        <rect x="12" y="14" width="36" height="22" rx="5" fill="url(#gold)" stroke="#1E3311" stroke-width="3"/>
+        <path d="M20 16v18M30 16v18M40 16v18" stroke="#9C6B0E" stroke-width="2"/>
+      </svg>
+      <div class="ball"><img class="photo" alt="Foto do Martin" draggable="false"><span class="shine"></span></div>
+      <svg class="spark sp1" viewBox="0 0 24 24"><use href="#star"/></svg>
+      <svg class="spark sp2" viewBox="0 0 24 24"><use href="#star"/></svg>
+      <svg class="spark sp3" viewBox="0 0 24 24"><use href="#star"/></svg>
+      <svg class="spark sp4" viewBox="0 0 24 24"><use href="#star"/></svg>
+    </div>
+
+    <div class="actor" id="actor">
+      <div class="actor-body" id="actorBody">
+        <img class="char-img grumpy" data-img="personagem" alt="O Grinch do convite: um monstrinho verde de gorro de Natal" draggable="false">
+        <img class="char-img happy" data-img="personagemFeliz" alt="" draggable="false">
+        <div class="heart" id="heart" aria-hidden="true">
+          <svg viewBox="0 0 100 90">
+            <use href="#heartPath" fill="#FF4D6D" stroke="#1E3311" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M22 22C26 14 36 14 40 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+          </svg>
+        </div>
+      </div>
+      <div class="badge" id="badge" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="bubble" id="bubble" aria-live="polite">
+    <span class="bubble-name">Grinch</span>
+    <p class="bubble-text"><span class="typed"></span><span class="rest" aria-hidden="true"></span></p>
+    <p class="bubble-hint">Toque para continuar ▸</p>
+  </div>
+
+  <section class="final" id="final" aria-labelledby="cardTitle">
+    <div class="card-frame">
+      <article class="card">
+        <p class="card-kicker">Você está convidado para o</p>
+        <h2 class="card-title" id="cardTitle"><span>Mêsversário</span> <span>do</span> <span>Martin</span></h2>
+        <div class="seal-heart">
+          <svg viewBox="0 0 100 90" aria-hidden="true">
+            <use href="#heartPath" fill="#C8102E" stroke="#E9B949" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M13 30C14 21 20 15 28 14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <span class="seal-num" id="sealNum">3</span>
+          <span class="seal-word" id="sealWord">meses</span>
+        </div>
+        <div class="photo-row">
+          <div class="wreath">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <g fill="#14452F">
+                <use href="#leaf" transform="rotate(0 100 100)"/><use href="#leaf" transform="rotate(30 100 100)"/><use href="#leaf" transform="rotate(60 100 100)"/><use href="#leaf" transform="rotate(90 100 100)"/><use href="#leaf" transform="rotate(120 100 100)"/><use href="#leaf" transform="rotate(150 100 100)"/><use href="#leaf" transform="rotate(180 100 100)"/><use href="#leaf" transform="rotate(210 100 100)"/><use href="#leaf" transform="rotate(240 100 100)"/><use href="#leaf" transform="rotate(270 100 100)"/><use href="#leaf" transform="rotate(300 100 100)"/><use href="#leaf" transform="rotate(330 100 100)"/>
+              </g>
+              <g fill="#2F7A3E">
+                <use href="#leaf" transform="rotate(15 100 100)"/><use href="#leaf" transform="rotate(45 100 100)"/><use href="#leaf" transform="rotate(75 100 100)"/><use href="#leaf" transform="rotate(105 100 100)"/><use href="#leaf" transform="rotate(135 100 100)"/><use href="#leaf" transform="rotate(165 100 100)"/><use href="#leaf" transform="rotate(195 100 100)"/><use href="#leaf" transform="rotate(225 100 100)"/><use href="#leaf" transform="rotate(255 100 100)"/><use href="#leaf" transform="rotate(285 100 100)"/><use href="#leaf" transform="rotate(315 100 100)"/><use href="#leaf" transform="rotate(345 100 100)"/>
+              </g>
+              <g fill="#8CC63F" transform="rotate(7 100 100) translate(100 100) scale(.82) translate(-100 -100)">
+                <use href="#leaf" transform="rotate(0 100 100)"/><use href="#leaf" transform="rotate(40 100 100)"/><use href="#leaf" transform="rotate(80 100 100)"/><use href="#leaf" transform="rotate(120 100 100)"/><use href="#leaf" transform="rotate(160 100 100)"/><use href="#leaf" transform="rotate(200 100 100)"/><use href="#leaf" transform="rotate(240 100 100)"/><use href="#leaf" transform="rotate(280 100 100)"/><use href="#leaf" transform="rotate(320 100 100)"/>
+              </g>
+              <g fill="#C8102E" stroke="#7A0A1C" stroke-width="1.5">
+                <circle cx="100" cy="14" r="6"/><circle cx="160" cy="40" r="5.5"/><circle cx="186" cy="100" r="6"/><circle cx="40" cy="40" r="5.5"/><circle cx="14" cy="100" r="6"/><circle cx="58" cy="168" r="5"/><circle cx="142" cy="168" r="5"/>
+              </g>
+              <g stroke="#1E3311" stroke-width="3" stroke-linejoin="round">
+                <path d="M100 178C84 162 62 166 66 182C70 196 90 190 100 180C110 190 130 196 134 182C138 166 116 162 100 178Z" fill="#C8102E"/>
+                <path d="M96 182L84 200L94 198L98 206L102 184M104 182L116 200L106 198L102 206" fill="#B50F2A"/>
+                <circle cx="100" cy="180" r="7" fill="#E8334F"/>
+              </g>
+            </svg>
+            <img class="photo" alt="Foto do Martin" draggable="false">
+          </div>
+          <div class="buddy-wrap">
+            <div class="poke-bubble" id="pokeBubble" aria-live="polite"></div>
+            <button type="button" class="buddy" id="buddy" aria-label="Cutucar o Grinch">
+              <span class="buddy-body"><img class="char-img" data-img="personagem" alt="" draggable="false"></span>
+            </button>
+            <p class="buddy-hint">cutuque o Grinch 👆</p>
+          </div>
+        </div>
+        <p class="card-phrase">O Grinch tentou roubar o convite, mas o <strong>Martin roubou o coração dele</strong>. Venha comemorar com a gente!</p>
+        <ul class="info">
+          <li><span class="info-ico" aria-hidden="true">📅</span><span id="infoDate">Sábado, 19 de dezembro</span></li>
+          <li><span class="info-ico" aria-hidden="true">🕐</span><span id="infoTime">A partir das 13h</span></li>
+          <li id="placeRow"><span class="info-ico" aria-hidden="true">📍</span><span class="info-label" hidden>Endereço</span><span id="infoPlace" class="info-place pending">Local: avisaremos em breve</span></li>
+        </ul>
+        <p class="countdown" id="countdown">Faltam alguns dias</p>
+        <div class="actions">
+          <a class="btn btn-ghost" id="mapBtn" href="#" target="_blank" rel="noopener" hidden>📍 Abrir no mapa</a>
+          <a class="btn btn-primary" id="calBtn" href="assets/martin-3meses.ics" target="_blank" rel="noopener">📅 Salvar na agenda</a>
+          <button type="button" class="btn btn-green" id="replayBtn">🔁 Ver de novo</button>
+        </div>
+        <p class="signature" id="signature">Com carinho, família do Martin 💚</p>
+      </article>
+    </div>
+  </section>
+
+  <nav class="hud" aria-label="Controles do convite">
+    <button type="button" class="skip" id="skipBtn">Pular ⏭</button>
+    <ol class="dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    <button type="button" class="sound" id="soundBtn" aria-label="Desligar o som" aria-pressed="false">🔊</button>
+  </nav>
+</main>
+
+<noscript><p class="noscript">Ative o JavaScript para abrir o convite. Mêsversário do Martin · 3 meses — Sábado, 19 de dezembro, a partir das 13h.</p></noscript>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/convite.js"></script>
+</body>
+</html>

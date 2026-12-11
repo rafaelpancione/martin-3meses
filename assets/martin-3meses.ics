@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Familia do Martin//Convite Mesversario//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mesversario-martin-3meses-20261219@rafaelpancione.github.io
+DTSTAMP:20261211T120000Z
+DTSTART:20261219T160000Z
+DTEND:20261219T200000Z
+SUMMARY:Mêsversário do Martin · 3 meses 🎄
+DESCRIPTION:Mêsversário do Martin · 3 meses! A partir das 13h. Convite: 
+ https://rafaelpancione.github.io/martin-3meses/
+LOCATION:Rua José Ferreira de Freitas\, 32 - Vila São Jorge\, Apucarana -
+  PR
+URL:https://rafaelpancione.github.io/martin-3meses/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Amanhã é o Mêsversário do Martin!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
