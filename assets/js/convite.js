@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const ASSET_VERSION = '3';
+  const ASSET_VERSION = '4';
   const C = window.CONVITE || {};
   const IMG = C.imagens || {};
   const DEFAULT_POSE = 'assets/img/grinch-maroto.webp';
@@ -17,16 +17,16 @@
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const LINES = {
-    abertura: { text: 'Ora, ora, ora... Mas o que temos aqui? Um convite? Humpf! Quem foi que teve a brilhante ideia de fazer uma festa?', dur: 9.01 },
+    abertura: { text: 'Mas o que temos aqui? Um convite? Quem foi que teve a brilhante ideia de fazer uma festa?', dur: 6.61 },
     roubar: { text: 'Uma festa para o Martin?! Três meses?! Três meses de fofura, sorrisos e todo mundo babando por esse bebê? Que coisa mais... irritantemente adorável! Eu devia roubar essa festa!', dur: 14.99 },
     coracao: { text: 'Mas... mas... O QUÊ?! Olhem só essa carinha! Esse sorriso! Ah, não... Estou sentindo uma coisa estranha... Meu coração está crescendo! Três tamanhos! Um para cada mês desse pestinha!', dur: 15.07 },
-    convite: { text: 'Argh! Está bem! Eu desisto! Não vou roubar a festa... Vou deixar vocês participarem também! Então anotem aí, seus sortudos!', dur: 9.82 },
+    convite: { text: 'Está bem! Eu desisto! Não vou roubar a festa... Vou deixar vocês participarem também! Então anotem aí, seus sortudos!', dur: 9.01 },
     data: { text: 'Sábado, dia 19 de dezembro, a partir das 13 horas! Vamos comemorar os três meses do Martin!', dur: 8.12 },
-    final: { text: 'E tratem de aparecer! Não é todo dia que o Grinch faz um convite desses. Hahaha! Ho, ho... Humpf!', dur: 8.07 },
-    docinhos: { text: 'Apareça! Senão eu roubo todos os docinhos! Rá, rá, rá, rá!', dur: 4.91 },
+    final: { text: 'E tratem de aparecer! Não é todo dia que o Grinch faz um convite desses.', dur: 5.77 },
+    docinhos: { text: 'Apareça! Senão eu roubo todos os docinhos!', dur: 3.84 },
     cutuca: { text: 'Ei! Para de me cutucar!', dur: 2.17 },
     fofo: { text: 'Eu não sou fofo. Fofo é o Martin!', dur: 2.85 },
-    presente: { text: 'Presente? Pode deixar comigo! Eu guardo direitinho. Rá, rá, rá!', dur: 5.49 }
+    presente: { text: 'Presente? Pode deixar comigo! Eu guardo direitinho.', dur: 4.68 }
   };
   const CARD_LINES = ['convite', 'data', 'final'];
   const CARD_GAP = 500;

@@ -11,6 +11,7 @@ números por extenso. O texto que aparece nos balões fica em assets/js/convite.
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 import urllib.request
@@ -22,17 +23,21 @@ CRU = RAIZ / ".foreman" / "scratch" / "voz"
 URL = "http://localhost:3900"
 
 FALAS = {
-    "abertura": "Ora, ora, ora... Mas o que temos aqui? Um convite? Humpf! Quem foi que teve a brilhante ideia de fazer uma festa?",
+    "abertura": "Mas o que temos aqui? Um convite? Quem foi que teve a brilhante ideia de fazer uma festa?",
     "roubar": "Uma festa para o Martín?! Três meses?! Três meses de fofura, sorrisos e todo mundo babando por esse bebê? Que coisa mais... irritantemente adorável! Eu devia roubar essa festa!",
     "coracao": "Mas, mas... o quê?! Olhem só essa carinha! Esse sorriso! Ah, não... Estou sentindo uma coisa estranha... Meu coração está crescendo! Três tamanhos! Um para cada mês desse pestinha!",
-    "convite": "Argh! Está bem! Eu desisto! Não vou roubar a festa... Vou deixar vocês participarem também! Então anotem aí, seus sortudos!",
+    "convite": "Está bem! Eu desisto! Não vou roubar a festa... Vou deixar vocês participarem também! Então anotem aí, seus sortudos!",
     "data": "Sábado, dia dezenove de dezembro, a partir das treze horas! Vamos comemorar os três meses do Martín!",
-    "final": "E tratem de aparecer! Não é todo dia que o Grinch faz um convite desses. Hahaha! Ho, ho... Humpf!",
-    "docinhos": "Apareça! Senão eu roubo todos os docinhos! Rá, rá, rá, rá!",
+    "final": "E tratem de aparecer! Não é todo dia que o Grinch faz um convite desses.",
+    "docinhos": "Apareça! Senão eu roubo todos os docinhos!",
     "cutuca": "Ei! Para de me cutucar!",
     "fofo": "Eu não sou fofo. Fofo é o Martín!",
-    "presente": "Presente? Pode deixar comigo! Eu guardo direitinho. Rá, rá, rá!",
+    "presente": "Presente? Pode deixar comigo! Eu guardo direitinho.",
 }
+
+# A voz engole a primeira sílaba átona quando ela abre o áudio ("Está bem" vira "tá bem").
+# Para estas falas geramos uma palavra de apoio antes e cortamos o áudio na primeira pausa.
+APOIO = {"convite": "Olha só."}
 
 # A voz já vem com o timbre escolhido no VoiceStudio: aqui só nivelamos o volume.
 EFEITO = "aresample=44100,highpass=f=60,loudnorm=I=-15:TP=-1.5:LRA=9,afade=t=in:d=0.02"
@@ -54,6 +59,20 @@ def sintetizar(texto: str, voz: str, speed: float) -> bytes:
         return resposta.read()
 
 
+def fim_do_apoio(wav: Path) -> float:
+    """Instante (s) em que termina a primeira pausa do áudio, logo depois da palavra de apoio."""
+    saida = subprocess.run(
+        ["ffmpeg", "-v", "info", "-i", str(wav), "-af", "silencedetect=noise=-35dB:d=0.12", "-f", "null", "-"],
+        capture_output=True, text=True,
+    ).stderr
+    pausas = re.findall(r"silence_start: (-?[0-9.]+)[\s\S]*?silence_end: (-?[0-9.]+)", saida)
+    for inicio, fim in ((float(i), float(f)) for i, f in pausas):
+        # a palavra de apoio dura menos de 2 s; uma pausa mais tarde já é da fala de verdade
+        if 0.25 < inicio < 2.0:
+            return max(inicio, fim - 0.06)
+    raise RuntimeError(f"pausa depois da palavra de apoio não encontrada em {wav.name}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     # Use o CÓDIGO da voz (coluna voice_id em /v1/audio/voices), não o nome: o VoiceStudio 0.5.6
@@ -70,9 +89,11 @@ def main() -> int:
             continue
         wav = CRU / f"fala-{chave}.wav"
         mp3 = SAIDA / f"fala-{chave}.mp3"
-        wav.write_bytes(sintetizar(texto, args.voz, args.speed))
+        apoio = APOIO.get(chave)
+        wav.write_bytes(sintetizar(f"{apoio} {texto}" if apoio else texto, args.voz, args.speed))
+        corte = ["-ss", f"{fim_do_apoio(wav):.3f}"] if apoio else []
         subprocess.run(
-            ["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", EFEITO,
+            ["ffmpeg", "-y", "-v", "error", *corte, "-i", str(wav), "-af", EFEITO,
              "-ac", "1", "-ar", "44100", "-b:a", "96k", str(mp3)],
             check=True,
         )

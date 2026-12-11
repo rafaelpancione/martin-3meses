@@ -74,9 +74,9 @@ carregar) e `HEART_TIMES` (segundos, contados do início da fala "coracao", em q
 Navegadores (e o WhatsApp) guardam arquivos em cache pelo endereço. Por isso, **ao trocar um arquivo mantendo o
 mesmo nome** (falas, poses, foto, CSS ou JS), suba o número da versão:
 
-1. `const ASSET_VERSION = '3'` no topo de `assets/js/convite.js` — vira `?v=3` em todos os áudios e nas imagens
+1. `const ASSET_VERSION = '4'` no topo de `assets/js/convite.js` — vira `?v=4` em todos os áudios e nas imagens
    do personagem e da foto vindas do `config.js`;
-2. o mesmo número, à mão, nos `?v=3` de `convite.css`, `config.js` e `convite.js` dentro do `index.html`.
+2. o mesmo número, à mão, nos `?v=4` de `convite.css`, `config.js` e `convite.js` dentro do `index.html`.
 
 Arquivos com nome novo (como a thumb) não precisam disso.
 
