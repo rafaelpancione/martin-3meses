@@ -407,7 +407,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 }
 .bubble-text { margin: 0; font: 800 clamp(18px, 5.1vw, 21px)/1.36 var(--text); }
 .bubble-text .rest { visibility: hidden; }
-.bubble-hint { margin: 8px 0 0; text-align: right; font: 800 14px/1.2 var(--text); color: var(--red); visibility: hidden; }
+.bubble-hint { margin: 8px 0 0; text-align: right; font: 800 16px/1.2 var(--text); color: var(--red); visibility: hidden; }
 .bubble.done .bubble-hint { visibility: visible; animation: hint 1.1s ease-in-out infinite; }
 
 /* ---------- HUD ---------- */

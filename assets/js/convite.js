@@ -422,7 +422,7 @@
 
   async function speak(key, token, withBubble = true) {
     const line = LINES[key];
-    const buf = await audio.ready(`fala-${key}`, 900);
+    const buf = await audio.ready(`fala-${key}`, 2500);
     if (token !== state.token) return 0;
     const duration = buf ? buf.duration : line.dur;
     if (buf) audio.playVoice(buf);
@@ -674,7 +674,7 @@
     pokeBubble.textContent = line.text;
     pokeBubble.classList.add('show');
     clearTimeout(state.pokeTimer);
-    audio.ready(`fala-${key}`, 600).then((buf) => {
+    audio.ready(`fala-${key}`, 1500).then((buf) => {
       if (buf) audio.playVoice(buf);
       const duration = buf ? buf.duration : line.dur;
       clearTimeout(state.pokeTimer);
