@@ -1,0 +1,4 @@
+.foreman/
+.claude/
+node_modules/
+*.wav
