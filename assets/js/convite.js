@@ -487,12 +487,13 @@
     speechZone.style.height = '0px';
   }
 
-  // A poke can happen with the card scrolled past the speech zone: bring the zone back into view.
+  // A poke can happen with the card scrolled past the speech zone: bring the zone back into view,
+  // below the floating top bar (sound button ends at ~54px).
   function revealSpeechZone() {
     setTimeout(() => {
       if (!speechZone.classList.contains('open')) return;
       const top = speechZone.getBoundingClientRect().top - finalEl.getBoundingClientRect().top;
-      if (top < 8) finalEl.scrollTo({ top: Math.max(0, finalEl.scrollTop + top - 12), behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (top < 62) finalEl.scrollTo({ top: Math.max(0, finalEl.scrollTop + top - 66), behavior: reduceMotion ? 'auto' : 'smooth' });
     }, reduceMotion ? 0 : 380);
   }
 
