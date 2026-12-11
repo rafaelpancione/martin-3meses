@@ -28,7 +28,7 @@ window.CONVITE = {
     surpreso: 'assets/img/grinch-surpreso.webp',
     feliz: 'assets/img/grinch-feliz.webp',
     felizPiscando: 'assets/img/grinch-feliz-piscando.webp',
-    foto: 'assets/img/martin.jpg',
+    foto: 'assets/img/martin-1.jpg',
     fotoPlaceholder: 'assets/img/martin-placeholder.svg'
   }
 };

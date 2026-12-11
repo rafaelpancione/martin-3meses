@@ -552,13 +552,19 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .buddy.happy .pose-feliz { opacity: 1; }
 .buddy.poked .buddy-body { animation: poke .5s ease-out; }
 .buddy-hint { margin: 0; font: 800 13px/1.15 var(--text); color: var(--red); text-align: center; animation: hint 2s ease-in-out infinite; }
+/* speech zone: in-flow slot between the seal and the photo row; JS sets its height */
+.speech-zone {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+  transition: height .4s cubic-bezier(.3, .7, .3, 1);
+}
+.speech-inner { padding: 10px 0 18px; }
 .poke-bubble {
-  position: absolute;
-  z-index: 3;
-  right: -2px;
-  bottom: calc(100% - 14px);
-  width: max-content;
-  max-width: min(304px, 82vw);
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
   padding: 10px 14px;
   border: 3px solid var(--ink);
   border-radius: 18px;
@@ -566,23 +572,25 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   color: var(--forest);
   font: 800 clamp(16px, 4.5vw, 18px)/1.28 var(--text);
   text-align: left;
-  box-shadow: 0 5px 0 rgba(0, 0, 0, .15);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .15);
   opacity: 0;
-  transform: scale(.4);
-  transform-origin: 80% 100%;
-  transition: opacity .2s, transform .35s var(--spring);
+  transform: translateY(10px) scale(.92);
+  transform-origin: var(--tail-x, 80%) 100%;
+  visibility: hidden;
+  transition: opacity .2s, transform .35s var(--spring), visibility 0s .4s;
   pointer-events: none;
 }
 .poke-bubble::after {
   content: '';
   position: absolute;
-  right: 26px;
+  left: var(--tail-x, 80%);
   bottom: -14px;
+  margin-left: -10px;
   border-style: solid;
   border-width: 14px 10px 0;
   border-color: var(--ink) transparent transparent;
 }
-.poke-bubble.show { opacity: 1; transform: none; }
+.poke-bubble.show { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
 
 .card-phrase { margin: 10px 2px 16px; font: 600 17px/1.45 var(--text); }
 .card-phrase strong { color: var(--red); font-weight: 800; }
@@ -666,4 +674,5 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   .blink .blink-img { opacity: 0; }
   .stage[data-scene="4"] .card-frame { animation: none !important; opacity: 1; }
   .stage[data-scene="3"] .ornament { animation: none !important; transform: rotate(-5deg); }
+  .stage .speech-zone { transition: none !important; }
 }

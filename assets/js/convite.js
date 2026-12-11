@@ -1,10 +1,11 @@
 (() => {
   'use strict';
 
+  const ASSET_VERSION = '3';
   const C = window.CONVITE || {};
   const IMG = C.imagens || {};
   const DEFAULT_POSE = 'assets/img/grinch-maroto.webp';
-  const PHOTO = IMG.foto || 'assets/img/martin.jpg';
+  const PHOTO = IMG.foto || 'assets/img/martin-1.jpg';
   const PHOTO_PLACEHOLDER = IMG.fotoPlaceholder || 'assets/img/martin-placeholder.svg';
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -16,16 +17,16 @@
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const LINES = {
-    abertura: { text: 'Ora, ora, ora... Mas o que temos aqui? Um convite? Humpf! Quem foi que teve a brilhante ideia de fazer uma festa?', dur: 6.66 },
-    roubar: { text: 'Uma festa para o Martin?! Três meses?! Três meses de fofura, sorrisos e todo mundo babando por esse bebê? Que coisa mais... irritantemente adorável! Eu devia roubar essa festa!', dur: 10.71 },
-    coracao: { text: 'Mas... mas... O QUÊ?! Olhem só essa carinha! Esse sorriso! Ah, não... Estou sentindo uma coisa estranha... Meu coração está crescendo! Três tamanhos! Um para cada mês desse pestinha!', dur: 10.55 },
-    convite: { text: 'Argh! Está bem! Eu desisto! Não vou roubar a festa... Vou deixar vocês participarem também! Então anotem aí, seus sortudos!', dur: 7.55 },
-    data: { text: 'Sábado, dia 19 de dezembro, a partir das 13 horas! Vamos comemorar os três meses do Martin!', dur: 6.27 },
-    final: { text: 'E tratem de aparecer! Não é todo dia que o Grinch faz um convite desses. Hahaha! Ho, ho... Humpf!', dur: 5.8 },
-    docinhos: { text: 'Apareça! Senão eu roubo todos os docinhos! Rá, rá, rá, rá!', dur: 3.55 },
-    cutuca: { text: 'Ei! Para de me cutucar!', dur: 1.96 },
-    fofo: { text: 'Eu não sou fofo. Fofo é o Martin!', dur: 2.17 },
-    presente: { text: 'Presente? Pode deixar comigo! Eu guardo direitinho. Rá, rá, rá!', dur: 3.97 }
+    abertura: { text: 'Ora, ora, ora... Mas o que temos aqui? Um convite? Humpf! Quem foi que teve a brilhante ideia de fazer uma festa?', dur: 9.01 },
+    roubar: { text: 'Uma festa para o Martin?! Três meses?! Três meses de fofura, sorrisos e todo mundo babando por esse bebê? Que coisa mais... irritantemente adorável! Eu devia roubar essa festa!', dur: 14.99 },
+    coracao: { text: 'Mas... mas... O QUÊ?! Olhem só essa carinha! Esse sorriso! Ah, não... Estou sentindo uma coisa estranha... Meu coração está crescendo! Três tamanhos! Um para cada mês desse pestinha!', dur: 15.07 },
+    convite: { text: 'Argh! Está bem! Eu desisto! Não vou roubar a festa... Vou deixar vocês participarem também! Então anotem aí, seus sortudos!', dur: 9.82 },
+    data: { text: 'Sábado, dia 19 de dezembro, a partir das 13 horas! Vamos comemorar os três meses do Martin!', dur: 8.12 },
+    final: { text: 'E tratem de aparecer! Não é todo dia que o Grinch faz um convite desses. Hahaha! Ho, ho... Humpf!', dur: 8.07 },
+    docinhos: { text: 'Apareça! Senão eu roubo todos os docinhos! Rá, rá, rá, rá!', dur: 4.91 },
+    cutuca: { text: 'Ei! Para de me cutucar!', dur: 2.17 },
+    fofo: { text: 'Eu não sou fofo. Fofo é o Martin!', dur: 2.85 },
+    presente: { text: 'Presente? Pode deixar comigo! Eu guardo direitinho. Rá, rá, rá!', dur: 5.49 }
   };
   const CARD_LINES = ['convite', 'data', 'final'];
   const CARD_GAP = 500;
@@ -36,7 +37,7 @@
   const MUSIC_VOLUME = 0.32;
   const DUCK_RATIO = 0.10 / MUSIC_VOLUME;
   const CROSSFADE = 1.5;
-  const HEART_TIMES = [6.3, 7.05, 7.8];
+  const HEART_TIMES = [9.7, 10.6, 11.6];
   const HEART_RATES = [1.0, 1.2, 1.45];
   const SOUNDS = [
     'fala-abertura', 'fala-roubar', 'fala-coracao', 'fala-convite', 'fala-data', 'fala-final',
@@ -44,6 +45,12 @@
     'musica-travessa', 'musica-feliz',
     'sfx-abre', 'sfx-pop', 'sfx-whoosh', 'sfx-cresce', 'sfx-brilho'
   ];
+
+  function versioned(src) {
+    const url = String(src || '').trim();
+    if (!url || /^(data|blob):/i.test(url)) return url;
+    return `${url}${url.includes('?') ? '&' : '?'}v=${ASSET_VERSION}`;
+  }
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -62,7 +69,7 @@
     function preload() {
       if (audioDisabled || !window.fetch) return;
       SOUNDS.forEach((name) => {
-        raw[name] = fetch(`assets/audio/${name}.mp3`)
+        raw[name] = fetch(versioned(`assets/audio/${name}.mp3`))
           .then((res) => (res.ok ? res.arrayBuffer() : null))
           .catch(() => null);
       });
@@ -371,6 +378,10 @@
   const finalEl = $('#final');
   const buddy = $('#buddy');
   const pokeBubble = $('#pokeBubble');
+  const speechZone = $('#speechZone');
+  const speechInner = $('.speech-inner', speechZone);
+  const photoRow = $('.photo-row');
+  const buddyWrap = $('.buddy-wrap');
   const buddyBody = $('.buddy-body', buddy);
 
   const state = { scene: 0, token: 0, seq: 0, timers: [], opening: false, typing: 0, pokeIndex: 0, pokeTimer: 0 };
@@ -452,13 +463,45 @@
     if (step > 0) retrigger(heartBadge, 'pop', 500);
   }
 
+  // Card speech zone: an in-flow slot between the "3 meses" seal and the photo row.
+  // It stays open across consecutive lines (only its height follows the text) and closes on hideCardBubble().
+  function fitSpeechZone() {
+    if (!speechZone.classList.contains('open')) return;
+    const buddyCenter = photoRow.offsetLeft + buddyWrap.offsetLeft + buddyWrap.offsetWidth / 2;
+    const bubbleLeft = speechZone.offsetLeft + pokeBubble.offsetLeft;
+    const tail = Math.min(pokeBubble.offsetWidth - 26, Math.max(26, buddyCenter - bubbleLeft));
+    pokeBubble.style.setProperty('--tail-x', `${Math.round(tail)}px`);
+    speechZone.style.height = `${speechInner.offsetHeight}px`;
+  }
+
+  function showCardBubble(text) {
+    pokeBubble.textContent = text;
+    speechZone.classList.add('open');
+    pokeBubble.classList.add('show');
+    fitSpeechZone();
+  }
+
+  function hideCardBubble() {
+    pokeBubble.classList.remove('show');
+    speechZone.classList.remove('open');
+    speechZone.style.height = '0px';
+  }
+
+  // A poke can happen with the card scrolled past the speech zone: bring the zone back into view.
+  function revealSpeechZone() {
+    setTimeout(() => {
+      if (!speechZone.classList.contains('open')) return;
+      const top = speechZone.getBoundingClientRect().top - finalEl.getBoundingClientRect().top;
+      if (top < 8) finalEl.scrollTo({ top: Math.max(0, finalEl.scrollTop + top - 12), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }, reduceMotion ? 0 : 380);
+  }
+
   function sayInCard(key, seq) {
     const line = LINES[key];
     return audio.ready(`fala-${key}`, 1500).then((buf) => {
       if (seq !== state.seq) return 0;
       if (buf) audio.playVoice(buf);
-      pokeBubble.textContent = line.text;
-      pokeBubble.classList.add('show');
+      showCardBubble(line.text);
       return buf ? buf.duration : line.dur;
     });
   }
@@ -472,7 +515,7 @@
       if (seq !== state.seq) return;
       await sleep(duration * 1000 + CARD_GAP);
     }
-    if (seq === state.seq) pokeBubble.classList.remove('show');
+    if (seq === state.seq) hideCardBubble();
   }
 
   function heartOrigin() {
@@ -536,15 +579,11 @@
       hideBubble();
       updateCountdown();
       fx.setTrickle(true);
-      if (instant) {
-        buddy.classList.add('happy');
-        return;
-      }
       finalEl.scrollTop = 0;
       stage.classList.remove('scrolled');
-      audio.sfx('sfx-pop');
+      if (!instant) audio.sfx('sfx-pop');
       const seq = state.seq;
-      later(() => cardSequence(seq), 700);
+      later(() => cardSequence(seq), instant ? 300 : 700);
     }
   };
 
@@ -555,7 +594,7 @@
     state.seq += 1;
     state.scene = n;
     clearTimeout(state.pokeTimer);
-    pokeBubble.classList.remove('show');
+    hideCardBubble();
     buddy.classList.remove('happy');
     stage.classList.remove('opening');
     stage.dataset.scene = String(n);
@@ -714,11 +753,11 @@
   }
 
   function setupImages() {
-    const fallback = imageFor('maroto');
+    const fallback = versioned(imageFor('maroto'));
     const sources = new Set();
     $$('img[data-img]').forEach((img) => {
       const isBlink = img.classList.contains('blink-img');
-      const src = imageFor(img.dataset.img);
+      const src = versioned(imageFor(img.dataset.img));
       if (!src) {
         img.hidden = true;
         return;
@@ -735,9 +774,9 @@
     $$('img.photo').forEach((img) => {
       img.addEventListener('error', function onError() {
         img.removeEventListener('error', onError);
-        img.src = PHOTO_PLACEHOLDER;
+        img.src = versioned(PHOTO_PLACEHOLDER);
       });
-      img.src = PHOTO;
+      img.src = versioned(PHOTO);
     });
   }
 
@@ -762,12 +801,12 @@
     const seq = state.seq;
     clearTimeout(state.pokeTimer);
     audio.stopVoice();
-    pokeBubble.textContent = LINES[key].text;
-    pokeBubble.classList.add('show');
+    showCardBubble(LINES[key].text);
+    revealSpeechZone();
     sayInCard(key, seq).then((duration) => {
       if (seq !== state.seq) return;
       clearTimeout(state.pokeTimer);
-      state.pokeTimer = setTimeout(() => pokeBubble.classList.remove('show'), duration * 1000 + 1200);
+      state.pokeTimer = setTimeout(hideCardBubble, duration * 1000 + 1200);
     });
   }
 
@@ -810,10 +849,12 @@
     });
     window.addEventListener('resize', () => {
       if (state.scene >= 1 && state.scene <= 3) measureBubble();
+      fitSpeechZone();
     });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         if (state.scene >= 1 && state.scene <= 3) measureBubble();
+        fitSpeechZone();
       });
     }
     finalEl.addEventListener('scroll', () => {

@@ -2,7 +2,7 @@
 
 Uso (com o VoiceStudio aberto):  python tools/audio/gerar-falas.py
 Só algumas falas:                python tools/audio/gerar-falas.py --so abertura final
-Outra voz cadastrada:            python tools/audio/gerar-falas.py --voz rafael-animado
+Outra voz cadastrada:            python tools/audio/gerar-falas.py --voz <código da voz>
 
 Saída: assets/audio/fala-<id>.mp3  (os WAV crus ficam em .foreman/scratch/voz/)
 
@@ -56,7 +56,9 @@ def sintetizar(texto: str, voz: str, speed: float) -> bytes:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--voz", default="grinch")
+    # Use o CÓDIGO da voz (coluna voice_id em /v1/audio/voices), não o nome: o VoiceStudio 0.5.6
+    # instalado ignora nomes e cai numa voz genérica sem dar erro. 016a0498 = perfil "grinch".
+    parser.add_argument("--voz", default="016a0498")
     parser.add_argument("--speed", type=float, default=1.0)
     parser.add_argument("--so", nargs="*", help="gera apenas estes ids")
     args = parser.parse_args()

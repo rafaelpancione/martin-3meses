@@ -29,7 +29,8 @@ Quase tudo fica em **`assets/js/config.js`**:
 | `imagens.*` | caminhos da foto e das poses do personagem |
 
 ### Trocar a foto do Martin
-Salve a foto como `assets/img/martin.jpg` (quadrada, ~720×720, até ~150 KB). Se o arquivo não existir ou não
+Salve a foto como `assets/img/martin-1.jpg` (quadrada, ~720×720, até ~150 KB; rosto centralizado, porque ela
+aparece recortada em círculo) ou aponte `imagens.foto` para o novo arquivo. Se o arquivo não existir ou não
 carregar, a página usa o desenho `assets/img/martin-placeholder.svg`.
 
 ### Trocar o personagem (poses)
@@ -65,20 +66,34 @@ Arquivos em `assets/audio/` (falas, duas músicas em loop e efeitos). Tudo toca 
 inclusive com a chave de silencioso no iOS 17+). Se algum arquivo faltar, o convite segue só com os balões.
 Scripts de geração em `tools/audio/` (`gerar-falas.py`, `gerar-musica.py`).
 
+Ao regravar as falas, atualize em `assets/js/convite.js` as durações `dur` de `LINES` (usadas só se o áudio não
+carregar) e `HEART_TIMES` (segundos, contados do início da fala "coracao", em que o coração cresce).
+
+## Versão de cache (`ASSET_VERSION`)
+
+Navegadores (e o WhatsApp) guardam arquivos em cache pelo endereço. Por isso, **ao trocar um arquivo mantendo o
+mesmo nome** (falas, poses, foto, CSS ou JS), suba o número da versão:
+
+1. `const ASSET_VERSION = '3'` no topo de `assets/js/convite.js` — vira `?v=3` em todos os áudios e nas imagens
+   do personagem e da foto vindas do `config.js`;
+2. o mesmo número, à mão, nos `?v=3` de `convite.css`, `config.js` e `convite.js` dentro do `index.html`.
+
+Arquivos com nome novo (como a thumb) não precisam disso.
+
 ## Prévia do WhatsApp (thumb)
 
-`assets/img/thumb-v3.jpg` (1200×630) é gerada a partir de `tools/thumb/thumb.html` (Git Bash, na raiz):
+`assets/img/thumb-v4.jpg` (1200×630) é gerada a partir de `tools/thumb/thumb.html` (Git Bash, na raiz):
 
 ```sh
 "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --hide-scrollbars \
   --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=4000 \
   --screenshot="$PWD/thumb.png" "file:///$PWD/tools/thumb/thumb.html"
-ffmpeg -y -v error -i thumb.png -q:v 4 assets/img/thumb-v3.jpg && rm thumb.png
+ffmpeg -y -v error -i thumb.png -q:v 4 assets/img/thumb-v4.jpg && rm thumb.png
 ```
 
 O WhatsApp guarda a prévia em cache **pela URL da imagem e da página**: ao refazer a thumb, salve com um nome novo
-(ex.: `thumb-v4.jpg`), atualize `og:image` no `index.html` e compartilhe o link com um sufixo novo
-(ex.: `…/martin-3meses/?v=4`).
+(ex.: `thumb-v5.jpg`), atualize `og:image` no `index.html` e compartilhe o link com um sufixo novo
+(ex.: `…/martin-3meses/?v=5`).
 
 ## Direitos autorais
 
