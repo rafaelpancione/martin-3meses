@@ -560,7 +560,11 @@
     stage.classList.remove('opening');
     stage.dataset.scene = String(n);
     if (n !== 3) setHeart(0);
-    if (n !== 4) fx.setTrickle(false);
+    if (n !== 4) {
+      fx.setTrickle(false);
+      stage.classList.remove('scrolled');
+      finalEl.scrollTop = 0;
+    }
     if (n === 0 || n === 4) {
       hideBubble();
     } else {

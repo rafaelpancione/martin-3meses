@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Thumb 1200x630 · Mêsversário do Martin</title>
 <!--
-  Gera assets/img/thumb-v2.jpg (prévia do WhatsApp). Tudo o que importa fica no quadrado central de 630x630.
+  Gera assets/img/thumb-v3.jpg (prévia do WhatsApp). Tudo o que importa fica no quadrado central de 630x630.
   Captura (Git Bash, na raiz do projeto):
   "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=4000 --screenshot="$PWD/.foreman/scratch/shots/thumb.png" "file:///$PWD/tools/thumb/thumb.html"
-  ffmpeg -y -v error -i .foreman/scratch/shots/thumb.png -q:v 4 assets/img/thumb-v2.jpg
+  ffmpeg -y -v error -i .foreman/scratch/shots/thumb.png -q:v 4 assets/img/thumb-v3.jpg
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,13 +158,15 @@
   <svg class="env" viewBox="0 0 240 160" aria-hidden="true">
     <defs>
       <pattern id="cane" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#fff"/><rect width="7" height="14" fill="#C8102E"/></pattern>
+      <clipPath id="thumbEnvFront"><path d="M-6 38L104 104Q120 114 136 104L246 38V166H-6Z"/></clipPath>
     </defs>
     <rect width="240" height="160" rx="12" fill="#8E0A21"/>
+    <rect x="4" y="4" width="232" height="152" rx="10" fill="none" stroke="url(#cane)" stroke-width="8"/>
     <rect x="16" y="-34" width="208" height="136" rx="8" fill="#FFF6E3"/>
     <path d="M120 -2C106 -14 92 -26 92 -38C92 -46 98 -52 106 -52C112 -52 117 -48 120 -43C123 -48 128 -52 134 -52C142 -52 148 -46 148 -38C148 -26 134 -14 120 -2Z" fill="#FF4D6D"/>
     <path d="M0 38L104 104Q120 114 136 104L240 38V148Q240 160 228 160H12Q0 160 0 148Z" fill="#C8102E"/>
     <path d="M0 160L96 92M240 160L144 92" stroke="#9E0B23" stroke-width="3" fill="none"/>
-    <rect x="4" y="4" width="232" height="152" rx="10" fill="none" stroke="url(#cane)" stroke-width="8"/>
+    <g clip-path="url(#thumbEnvFront)"><rect x="4" y="4" width="232" height="152" rx="10" fill="none" stroke="url(#cane)" stroke-width="8"/></g>
   </svg>
   <img class="front" src="../../assets/img/grinch-agarrando.webp" alt="">
 </div>

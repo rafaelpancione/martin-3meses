@@ -67,18 +67,18 @@ Scripts de geração em `tools/audio/` (`gerar-falas.py`, `gerar-musica.py`).
 
 ## Prévia do WhatsApp (thumb)
 
-`assets/img/thumb-v2.jpg` (1200×630) é gerada a partir de `tools/thumb/thumb.html` (Git Bash, na raiz):
+`assets/img/thumb-v3.jpg` (1200×630) é gerada a partir de `tools/thumb/thumb.html` (Git Bash, na raiz):
 
 ```sh
 "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --hide-scrollbars \
   --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=4000 \
   --screenshot="$PWD/thumb.png" "file:///$PWD/tools/thumb/thumb.html"
-ffmpeg -y -v error -i thumb.png -q:v 4 assets/img/thumb-v2.jpg && rm thumb.png
+ffmpeg -y -v error -i thumb.png -q:v 4 assets/img/thumb-v3.jpg && rm thumb.png
 ```
 
 O WhatsApp guarda a prévia em cache **pela URL da imagem e da página**: ao refazer a thumb, salve com um nome novo
-(ex.: `thumb-v3.jpg`), atualize `og:image` no `index.html` e compartilhe o link com um sufixo novo
-(ex.: `…/martin-3meses/?v=3`).
+(ex.: `thumb-v4.jpg`), atualize `og:image` no `index.html` e compartilhe o link com um sufixo novo
+(ex.: `…/martin-3meses/?v=4`).
 
 ## Direitos autorais
 
