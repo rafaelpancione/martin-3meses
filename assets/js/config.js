@@ -17,9 +17,17 @@ window.CONVITE = {
   },
   assinatura: 'Com carinho, família do Martin 💚',
   urlConvite: 'https://rafaelpancione.github.io/martin-3meses/',
+  // Poses do personagem (PNG/WebP com fundo transparente, todas no mesmo tamanho e alinhamento).
+  // Pose vazia ou ausente usa "maroto". Sem a versão "piscando", o piscar desliga.
+  // Basta uma imagem em "maroto" para o convite funcionar.
   imagens: {
-    personagem: 'assets/img/personagem.svg',
-    personagemFeliz: 'assets/img/personagem-feliz.svg',
+    espiando: 'assets/img/grinch-espiando.webp',
+    maroto: 'assets/img/grinch-maroto.webp',
+    marotoPiscando: 'assets/img/grinch-maroto-piscando.webp',
+    agarrando: 'assets/img/grinch-agarrando.webp',
+    surpreso: 'assets/img/grinch-surpreso.webp',
+    feliz: 'assets/img/grinch-feliz.webp',
+    felizPiscando: 'assets/img/grinch-feliz-piscando.webp',
     foto: 'assets/img/martin.jpg',
     fotoPlaceholder: 'assets/img/martin-placeholder.svg'
   }

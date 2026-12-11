@@ -2,12 +2,10 @@
   'use strict';
 
   const C = window.CONVITE || {};
-  const IMG = Object.assign({
-    personagem: 'assets/img/personagem.svg',
-    personagemFeliz: 'assets/img/personagem-feliz.svg',
-    foto: 'assets/img/martin.jpg',
-    fotoPlaceholder: 'assets/img/martin-placeholder.svg'
-  }, C.imagens || {});
+  const IMG = C.imagens || {};
+  const DEFAULT_POSE = 'assets/img/grinch-maroto.webp';
+  const PHOTO = IMG.foto || 'assets/img/martin.jpg';
+  const PHOTO_PLACEHOLDER = IMG.fotoPlaceholder || 'assets/img/martin-placeholder.svg';
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -18,15 +16,19 @@
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const LINES = {
-    abertura: { text: 'Ora, ora, ora! Um convite? Deixa eu ver isso aqui!', dur: 3.4 },
-    roubar: { text: 'O quê?! Uma festa para o Martin? Três meses de pura fofura? Eca! Eu vou é roubar esse convite!', dur: 6.2 },
-    coracao: { text: 'Mas... espera aí. Olha essa carinha! Ai, não... o meu coração... cresceu três tamanhos! Um para cada mês do Martin!', dur: 7.5 },
-    convite: { text: 'Tá bom, tá bom! Você está convidado! Sábado, dia dezenove de dezembro, a partir das treze horas. E nada de se atrasar!', dur: 7.9 },
-    docinhos: { text: 'Apareça! Senão eu roubo todos os docinhos! Rá, rá, rá, rá!', dur: 3.9 },
-    cutuca: { text: 'Ei! Para de me cutucar!', dur: 2.2 },
-    fofo: { text: 'Eu não sou fofo. Fofo é o Martin!', dur: 2.4 },
-    presente: { text: 'Presente? Pode deixar comigo! Eu guardo direitinho. Rá, rá, rá!', dur: 4.4 }
+    abertura: { text: 'Ora, ora, ora... Mas o que temos aqui? Um convite? Humpf! Quem foi que teve a brilhante ideia de fazer uma festa?', dur: 6.66 },
+    roubar: { text: 'Uma festa para o Martin?! Três meses?! Três meses de fofura, sorrisos e todo mundo babando por esse bebê? Que coisa mais... irritantemente adorável! Eu devia roubar essa festa!', dur: 10.71 },
+    coracao: { text: 'Mas... mas... O QUÊ?! Olhem só essa carinha! Esse sorriso! Ah, não... Estou sentindo uma coisa estranha... Meu coração está crescendo! Três tamanhos! Um para cada mês desse pestinha!', dur: 10.55 },
+    convite: { text: 'Argh! Está bem! Eu desisto! Não vou roubar a festa... Vou deixar vocês participarem também! Então anotem aí, seus sortudos!', dur: 7.55 },
+    data: { text: 'Sábado, dia 19 de dezembro, a partir das 13 horas! Vamos comemorar os três meses do Martin!', dur: 6.27 },
+    final: { text: 'E tratem de aparecer! Não é todo dia que o Grinch faz um convite desses. Hahaha! Ho, ho... Humpf!', dur: 5.8 },
+    docinhos: { text: 'Apareça! Senão eu roubo todos os docinhos! Rá, rá, rá, rá!', dur: 3.55 },
+    cutuca: { text: 'Ei! Para de me cutucar!', dur: 1.96 },
+    fofo: { text: 'Eu não sou fofo. Fofo é o Martin!', dur: 2.17 },
+    presente: { text: 'Presente? Pode deixar comigo! Eu guardo direitinho. Rá, rá, rá!', dur: 3.97 }
   };
+  const CARD_LINES = ['convite', 'data', 'final'];
+  const CARD_GAP = 500;
   const POKES = ['docinhos', 'cutuca', 'fofo', 'presente'];
   const LOOP_TRAVESSA = 38.4;
   const LOOP_FELIZ = 30.4762;
@@ -34,11 +36,10 @@
   const MUSIC_VOLUME = 0.32;
   const DUCK_RATIO = 0.10 / MUSIC_VOLUME;
   const CROSSFADE = 1.5;
-  const HEART_START = 3.8;
-  const HEART_GAP = 0.7;
+  const HEART_TIMES = [6.3, 7.05, 7.8];
   const HEART_RATES = [1.0, 1.2, 1.45];
   const SOUNDS = [
-    'fala-abertura', 'fala-roubar', 'fala-coracao', 'fala-convite',
+    'fala-abertura', 'fala-roubar', 'fala-coracao', 'fala-convite', 'fala-data', 'fala-final',
     'fala-docinhos', 'fala-cutuca', 'fala-fofo', 'fala-presente',
     'musica-travessa', 'musica-feliz',
     'sfx-abre', 'sfx-pop', 'sfx-whoosh', 'sfx-cresce', 'sfx-brilho'
@@ -370,8 +371,9 @@
   const finalEl = $('#final');
   const buddy = $('#buddy');
   const pokeBubble = $('#pokeBubble');
+  const buddyBody = $('.buddy-body', buddy);
 
-  const state = { scene: 0, token: 0, timers: [], opening: false, typing: 0, pokeIndex: 0, pokeTimer: 0 };
+  const state = { scene: 0, token: 0, seq: 0, timers: [], opening: false, typing: 0, pokeIndex: 0, pokeTimer: 0 };
 
   function later(fn, ms) {
     const id = setTimeout(fn, ms);
@@ -394,6 +396,17 @@
 
   function hideBubble() {
     bubble.classList.remove('show', 'done');
+  }
+
+  function measureBubble() {
+    stage.style.setProperty('--bb', `${Math.round(bubble.offsetTop + bubble.offsetHeight + 28)}px`);
+  }
+
+  function prepareBubble(text) {
+    cancelAnimationFrame(state.typing);
+    bubbleTyped.textContent = '';
+    bubbleRest.textContent = text;
+    measureBubble();
   }
 
   function showBubble(text, durationSec, instant) {
@@ -439,6 +452,29 @@
     if (step > 0) retrigger(heartBadge, 'pop', 500);
   }
 
+  function sayInCard(key, seq) {
+    const line = LINES[key];
+    return audio.ready(`fala-${key}`, 1500).then((buf) => {
+      if (seq !== state.seq) return 0;
+      if (buf) audio.playVoice(buf);
+      pokeBubble.textContent = line.text;
+      pokeBubble.classList.add('show');
+      return buf ? buf.duration : line.dur;
+    });
+  }
+
+  async function cardSequence(seq) {
+    clearTimeout(state.pokeTimer);
+    for (const key of CARD_LINES) {
+      if (seq !== state.seq) return;
+      if (key !== 'convite') buddy.classList.add('happy');
+      const duration = await sayInCard(key, seq);
+      if (seq !== state.seq) return;
+      await sleep(duration * 1000 + CARD_GAP);
+    }
+    if (seq === state.seq) pokeBubble.classList.remove('show');
+  }
+
   function heartOrigin() {
     const heart = $('#heart').getBoundingClientRect();
     const box = stage.getBoundingClientRect();
@@ -470,8 +506,8 @@
       later(() => speak('roubar', token), 450);
     },
     3(token, instant) {
-      audio.playMusic('musica-feliz');
       if (instant) {
+        audio.playMusic('musica-feliz');
         setHeart(3);
         showBubble(LINES.coracao.text, 0, true);
         return;
@@ -479,19 +515,19 @@
       setHeart(0);
       audio.sfx('sfx-brilho');
       later(async () => {
-        const startedAt = performance.now();
         await speak('coracao', token);
         if (token !== state.token) return;
-        const waited = performance.now() - startedAt;
-        HEART_RATES.forEach((rate, i) => {
+        const spokeAt = performance.now();
+        HEART_TIMES.forEach((at, i) => {
           later(() => {
             setHeart(i + 1);
-            audio.sfx('sfx-cresce', rate, 1);
-            if (i === 2) {
+            audio.sfx('sfx-cresce', HEART_RATES[i], 1);
+            if (i === 0) {
+              audio.playMusic('musica-feliz');
               const o = heartOrigin();
               fx.burst(o.x, o.y, 34);
             }
-          }, Math.max(0, (HEART_START + HEART_GAP * i) * 1000 - waited));
+          }, Math.max(0, at * 1000 - (performance.now() - spokeAt)));
         });
       }, 700);
     },
@@ -500,11 +536,15 @@
       hideBubble();
       updateCountdown();
       fx.setTrickle(true);
-      if (instant) return;
+      if (instant) {
+        buddy.classList.add('happy');
+        return;
+      }
       finalEl.scrollTop = 0;
       stage.classList.remove('scrolled');
       audio.sfx('sfx-pop');
-      later(() => speak('convite', token, false), 600);
+      const seq = state.seq;
+      later(() => cardSequence(seq), 700);
     }
   };
 
@@ -512,13 +552,22 @@
     clearTimers();
     audio.stopVoice();
     state.token += 1;
+    state.seq += 1;
     state.scene = n;
+    clearTimeout(state.pokeTimer);
+    pokeBubble.classList.remove('show');
+    buddy.classList.remove('happy');
     stage.classList.remove('opening');
     stage.dataset.scene = String(n);
     if (n !== 3) setHeart(0);
     if (n !== 4) fx.setTrickle(false);
-    if (n === 0 || n === 4) hideBubble();
-    else bubble.classList.remove('done');
+    if (n === 0 || n === 4) {
+      hideBubble();
+    } else {
+      bubble.classList.remove('done');
+      if (!instant) bubble.classList.remove('show');
+      prepareBubble(LINES[['', 'abertura', 'roubar', 'coracao'][n]].text);
+    }
     scenes[n](state.token, instant);
   }
 
@@ -652,17 +701,52 @@
     }
   }
 
+  function imageFor(key) {
+    const own = String(IMG[key] || '').trim();
+    const maroto = String(IMG.maroto || '').trim() || DEFAULT_POSE;
+    if (key === 'marotoPiscando') return own;
+    if (key === 'felizPiscando') return String(IMG.feliz || '').trim() ? own : String(IMG.marotoPiscando || '').trim();
+    return own || maroto;
+  }
+
   function setupImages() {
+    const fallback = imageFor('maroto');
+    const sources = new Set();
     $$('img[data-img]').forEach((img) => {
-      img.src = IMG[img.dataset.img] || IMG.personagem;
+      const isBlink = img.classList.contains('blink-img');
+      const src = imageFor(img.dataset.img);
+      if (!src) {
+        img.hidden = true;
+        return;
+      }
+      img.addEventListener('error', function onError() {
+        img.removeEventListener('error', onError);
+        if (isBlink) img.hidden = true;
+        else if (img.getAttribute('src') !== fallback) img.src = fallback;
+      });
+      img.src = src;
+      sources.add(src);
     });
+    sources.forEach((src) => { new Image().src = src; });
     $$('img.photo').forEach((img) => {
       img.addEventListener('error', function onError() {
         img.removeEventListener('error', onError);
-        img.src = IMG.fotoPlaceholder;
+        img.src = PHOTO_PLACEHOLDER;
       });
-      img.src = IMG.foto || IMG.fotoPlaceholder;
+      img.src = PHOTO;
     });
+  }
+
+  function startBlinking(el) {
+    if (reduceMotion) return;
+    const blink = () => {
+      el.classList.add('blink');
+      setTimeout(() => {
+        el.classList.remove('blink');
+        setTimeout(blink, 3000 + Math.random() * 2000);
+      }, 130);
+    };
+    setTimeout(blink, 2000 + Math.random() * 2500);
   }
 
   function poke() {
@@ -670,13 +754,14 @@
     state.pokeIndex += 1;
     audio.unlock();
     retrigger(buddy, 'poked', 550);
-    const line = LINES[key];
-    pokeBubble.textContent = line.text;
-    pokeBubble.classList.add('show');
+    state.seq += 1;
+    const seq = state.seq;
     clearTimeout(state.pokeTimer);
-    audio.ready(`fala-${key}`, 1500).then((buf) => {
-      if (buf) audio.playVoice(buf);
-      const duration = buf ? buf.duration : line.dur;
+    audio.stopVoice();
+    pokeBubble.textContent = LINES[key].text;
+    pokeBubble.classList.add('show');
+    sayInCard(key, seq).then((duration) => {
+      if (seq !== state.seq) return;
       clearTimeout(state.pokeTimer);
       state.pokeTimer = setTimeout(() => pokeBubble.classList.remove('show'), duration * 1000 + 1200);
     });
@@ -706,8 +791,6 @@
     $('#replayBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       audio.unlock();
-      clearTimeout(state.pokeTimer);
-      pokeBubble.classList.remove('show');
       fx.clear();
       audio.playMusic('musica-travessa');
       goTo(1);
@@ -721,6 +804,14 @@
       soundBtn.setAttribute('aria-label', muted ? 'Ligar o som' : 'Desligar o som');
       soundBtn.setAttribute('aria-pressed', String(muted));
     });
+    window.addEventListener('resize', () => {
+      if (state.scene >= 1 && state.scene <= 3) measureBubble();
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (state.scene >= 1 && state.scene <= 3) measureBubble();
+      });
+    }
     finalEl.addEventListener('scroll', () => {
       stage.classList.toggle('scrolled', finalEl.scrollTop > 24);
     }, { passive: true });
@@ -736,6 +827,8 @@
     updateCountdown();
     bindEvents();
     fx.init();
+    startBlinking(actorBody);
+    startBlinking(buddyBody);
     if (audioDisabled) {
       audio.setMuted(true);
       soundBtn.textContent = '🔇';

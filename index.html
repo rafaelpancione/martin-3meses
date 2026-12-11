@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Convite · Mêsversário do Martin 🎄</title>
-<meta name="description" content="Sábado, 19/12, a partir das 13h. Toque para abrir — mas cuidado: o Grinch quer roubar este convite! 🎄">
+<meta name="description" content="Sábado, 19/12, a partir das 13h. Toque para abrir — mas cuidado: o Grinch quer roubar esta festa! 🎄">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0F2A1D">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rafaelpancione.github.io/martin-3meses/">
 <meta property="og:title" content="🎁 Você recebeu um convite! Mêsversário do Martin · 3 meses">
-<meta property="og:description" content="Sábado, 19/12, a partir das 13h. Toque para abrir — mas cuidado: o Grinch quer roubar este convite! 🎄">
-<meta property="og:image" content="https://rafaelpancione.github.io/martin-3meses/assets/img/thumb.jpg">
+<meta property="og:description" content="Sábado, 19/12, a partir das 13h. Toque para abrir — mas cuidado: o Grinch quer roubar esta festa! 🎄">
+<meta property="og:image" content="https://rafaelpancione.github.io/martin-3meses/assets/img/thumb-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Convite do Mêsversário do Martin, 3 meses, com um monstrinho verde de gorro de Natal">
+<meta property="og:image:alt" content="Convite do Mêsversário do Martin, 3 meses, com o Grinch filhote de gorro de tricô vermelho segurando o envelope">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -37,6 +37,16 @@
     </g>
     <path id="star" d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/>
     <path id="heartPath" d="M50 86C20 64 4 46 4 28C4 14 15 4 28 4C38 4 46 10 50 18C54 10 62 4 72 4C85 4 96 14 96 28C96 46 80 64 50 86Z"/>
+    <g id="envOpen">
+      <rect x="0" y="0" width="240" height="160" rx="12" fill="#8E0A21"/>
+      <rect x="16" y="-28" width="208" height="136" rx="8" fill="#FFF6E3"/>
+      <use href="#heartPath" transform="translate(104 -14) scale(.32)" fill="#FF4D6D"/>
+      <rect x="60" y="22" width="120" height="8" rx="4" fill="#E9B949"/>
+      <rect x="76" y="38" width="88" height="6" rx="3" fill="#C9D9C4"/>
+      <path d="M0 38L104 104Q120 114 136 104L240 38V148Q240 160 228 160H12Q0 160 0 148Z" fill="#C8102E"/>
+      <path d="M0 160L96 92M240 160L144 92" stroke="#9E0B23" stroke-width="3" fill="none"/>
+      <rect x="4" y="4" width="232" height="152" rx="10" fill="none" stroke="url(#cane)" stroke-width="8"/>
+    </g>
     <path id="leaf" d="M100 6C110 13 112 26 100 38C88 26 90 13 100 6Z"/>
     <pattern id="cane" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="14" height="14" fill="#FFFFFF"/><rect width="7" height="14" fill="#C8102E"/>
@@ -91,11 +101,12 @@
           </g>
         </g>
       </svg>
-      <div class="peek"><div class="peek-body"><img class="char-img" data-img="personagem" alt="" draggable="false"></div></div>
+      <div class="peek"><div class="peek-body"><img class="char-img" data-img="espiando" alt="" draggable="false"></div></div>
       <svg class="hill-front" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice">
-        <path d="M0 128Q110 98 214 112C228 70 246 38 280 30C318 24 360 24 384 30Q400 34 400 40V160H0Z" fill="#F4F9FB"/>
+        <path d="M0 128Q110 98 214 112C226 74 242 31 266 28L400 28V160H0Z" fill="#F4F9FB"/>
         <path d="M0 146Q120 118 230 132C252 108 290 98 400 104V160H0Z" fill="#D6E5ED"/>
-        <path d="M286 36q10-5 22-3M340 30q10-3 20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M260 32Q266 26 278 28Q290 24 302 28Q314 24 326 28Q338 24 350 28Q362 24 374 28Q386 24 398 27L400 27V38H260Z" fill="#FFFFFF"/>
+        <path d="M272 42q14 4 30 1M330 44q14 3 28 0" fill="none" stroke="#D6E5ED" stroke-width="3" stroke-linecap="round"/>
       </svg>
     </div>
 
@@ -155,13 +166,28 @@
 
     <div class="actor" id="actor">
       <div class="actor-body" id="actorBody">
-        <img class="char-img grumpy" data-img="personagem" alt="O Grinch do convite: um monstrinho verde de gorro de Natal" draggable="false">
-        <img class="char-img happy" data-img="personagemFeliz" alt="" draggable="false">
-        <div class="heart" id="heart" aria-hidden="true">
-          <svg viewBox="0 0 100 90">
-            <use href="#heartPath" fill="#FF4D6D" stroke="#1E3311" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M22 22C26 14 36 14 40 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
-          </svg>
+        <div class="pose pose-maroto">
+          <img class="char-img" data-img="maroto" alt="O Grinch do convite: um filhote de monstrinho verde, de gorro de tricô vermelho e cachecol listrado" draggable="false">
+          <img class="char-img blink-img" data-img="marotoPiscando" alt="" draggable="false">
+        </div>
+        <div class="pose pose-agarrando">
+          <img class="char-img" data-img="agarrando" alt="" draggable="false">
+          <svg class="prop-env" viewBox="0 0 240 160" aria-hidden="true"><use href="#envOpen"/></svg>
+          <img class="char-img front front-agarrando" data-img="agarrando" alt="" draggable="false">
+        </div>
+        <div class="pose pose-surpreso">
+          <img class="char-img" data-img="surpreso" alt="" draggable="false">
+        </div>
+        <div class="pose pose-feliz">
+          <img class="char-img" data-img="feliz" alt="" draggable="false">
+          <img class="char-img blink-img" data-img="felizPiscando" alt="" draggable="false">
+          <div class="heart" id="heart" aria-hidden="true">
+            <svg viewBox="0 0 100 90">
+              <use href="#heartPath" fill="#FF4D6D" stroke="#7A0A1C" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M22 22C26 14 36 14 40 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+            </svg>
+          </div>
+          <img class="char-img front front-feliz" data-img="feliz" alt="" draggable="false">
         </div>
       </div>
       <div class="badge" id="badge" aria-live="polite"></div>
@@ -213,12 +239,15 @@
           <div class="buddy-wrap">
             <div class="poke-bubble" id="pokeBubble" aria-live="polite"></div>
             <button type="button" class="buddy" id="buddy" aria-label="Cutucar o Grinch">
-              <span class="buddy-body"><img class="char-img" data-img="personagem" alt="" draggable="false"></span>
+              <span class="buddy-body">
+                <span class="pose pose-maroto"><img class="char-img" data-img="maroto" alt="" draggable="false"><img class="char-img blink-img" data-img="marotoPiscando" alt="" draggable="false"></span>
+                <span class="pose pose-feliz"><img class="char-img" data-img="feliz" alt="" draggable="false"><img class="char-img blink-img" data-img="felizPiscando" alt="" draggable="false"></span>
+              </span>
             </button>
             <p class="buddy-hint">cutuque o Grinch 👆</p>
           </div>
         </div>
-        <p class="card-phrase">O Grinch tentou roubar o convite, mas o <strong>Martin roubou o coração dele</strong>. Venha comemorar com a gente!</p>
+        <p class="card-phrase">O Grinch queria roubar a festa, mas o <strong>Martin roubou o coração dele</strong>. Venha comemorar com a gente!</p>
         <ul class="info">
           <li><span class="info-ico" aria-hidden="true">📅</span><span id="infoDate">Sábado, 19 de dezembro</span></li>
           <li><span class="info-ico" aria-hidden="true">🕐</span><span id="infoTime">A partir das 13h</span></li>
