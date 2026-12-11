@@ -111,6 +111,7 @@
         <svg viewBox="0 0 240 160" role="img" aria-label="Envelope do convite com lacre dourado">
           <rect x="0" y="0" width="240" height="160" rx="12" fill="#8E0A21"/>
           <g class="flap-open"><path d="M4 2H236L134 -78Q120 -88 106 -78Z" fill="#A50D26" stroke="url(#cane)" stroke-width="7" stroke-linejoin="round"/></g>
+          <rect x="4" y="4" width="232" height="152" rx="10" fill="none" stroke="url(#cane)" stroke-width="8"/>
           <g class="letter">
             <rect x="16" y="12" width="208" height="136" rx="8" fill="#FFF6E3"/>
             <use href="#heartPath" transform="translate(104 26) scale(.32)" fill="#FF4D6D"/>
@@ -120,7 +121,8 @@
           </g>
           <path d="M0 38L104 104Q120 114 136 104L240 38V148Q240 160 228 160H12Q0 160 0 148Z" fill="#C8102E"/>
           <path d="M0 160L96 92M240 160L144 92" stroke="#9E0B23" stroke-width="3" fill="none"/>
-          <rect x="4" y="4" width="232" height="152" rx="10" fill="none" stroke="url(#cane)" stroke-width="8"/>
+          <clipPath id="envFront"><path d="M-6 38L104 104Q120 114 136 104L246 38V166H-6Z"/></clipPath>
+          <g clip-path="url(#envFront)"><rect x="4" y="4" width="232" height="152" rx="10" fill="none" stroke="url(#cane)" stroke-width="8"/></g>
           <g class="flap-closed">
             <path d="M4 4H236L134 86Q120 96 106 86Z" fill="#B50F2A" stroke="url(#cane)" stroke-width="7" stroke-linejoin="round"/>
           </g>
